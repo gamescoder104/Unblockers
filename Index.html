@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Jump Game</title>
+    <style>
+      body { text-align: center; font-family: sans-serif; }
+      #player { width: 50px; height: 50px; background: red; position: absolute; bottom: 0; left: 50px; }
+      #obstacle { width: 50px; height: 50px; background: green; position: absolute; bottom: 0; right: 0; animation: move 2s linear infinite; }
+      @keyframes move {
+        from { right: 0; }
+        to { right: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Mini Jump Game</h1>
+    <div id="player"></div>
+    <div id="obstacle"></div>
+    <script>
+      const player = document.getElementById('player');
+      document.body.addEventListener('click', () => {
+        player.style.bottom = '100px';
+        setTimeout(() => {
+          player.style.bottom = '0px';
+        }, 500);
+      });
+    </script>
+  </body>
+</html>
